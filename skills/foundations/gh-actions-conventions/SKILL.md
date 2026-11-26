@@ -20,7 +20,14 @@ conventions here are the model-independent core.
    legitimate slow runs (quick checks ~5–15, full validation ~90): an
    unbounded hang burns a runner for six hours. Red: a 15-package batch
    delivery exceeded a per-step budget sized for single-package pushes
-   and died half-delivered.
+   and died half-delivered. The job-level bound must sit *above* the
+   largest step timeout plus setup: a job timeout under its own step
+   bound makes the step bound unreachable and kills legitimate slow
+   deliveries mid-run — GitHub reports a job timeout as `cancelled`,
+   easily misread as concurrency supersession. Red: a delivery workflow
+   with a 35-min job under a 90-min step lost two days of pushes, each
+   dying at exactly 35m21s while the retry bridge kept re-delivering the
+   growing backlog.
 4. **Serialize same-purpose workflows** with a `concurrency` group and
    `cancel-in-progress: true` when runs are idempotent (scheduled
    bumpers); `false` when each run carries work the next would drop

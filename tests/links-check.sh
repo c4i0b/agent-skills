@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Every relative markdown link in the repo's skills, README and AGENTS.md
-# must resolve. Catches breakage from renames/moves before commit.
+# Every relative markdown link in the repo's skills, README, AGENTS.md
+# and llms.txt must resolve. Catches breakage from renames/moves before
+# commit.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -19,7 +20,7 @@ while IFS= read -r f; do
       fail=1
     fi
   done < <(grep -hoE '\]\([^)]+\)' "$f" | sed 's/^\](//; s/)$//')
-done < <(find "$root/skills" -name '*.md'; echo "$root/README.md"; echo "$root/AGENTS.md")
+done < <(find "$root/skills" -name '*.md'; echo "$root/README.md"; echo "$root/AGENTS.md"; echo "$root/llms.txt")
 
 [ "$fail" -eq 0 ] && echo "links check: ALL LINKS RESOLVE"
 exit "$fail"

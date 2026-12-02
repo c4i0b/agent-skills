@@ -39,8 +39,9 @@ not a better argument.
   layout block and the Structure list below (drift between them is the
   reading-list-drift anti-pattern at inventory level). New canonical terms
   go to GLOSSARY; rejected concepts go to DECISIONS.
-- Every commit touching skills runs `tests/links-check.sh`: relative
-  markdown links must resolve.
+- Every commit touching skills runs `just check` (the repo's gate
+  recipes): relative markdown links must resolve and both inventories
+  (this structure list and the README layout) must cover every skill.
 - Skills are English, evergreen, concise. No session play-by-play.
 - Skills name mechanisms, not external projects: describe the pattern so
   the rule stands alone (an external repo reference rots and assumes

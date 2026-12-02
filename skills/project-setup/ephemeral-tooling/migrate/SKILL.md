@@ -33,6 +33,15 @@ confirmation):
      decide host-side vs mounted file per the model.
    - Git hooks: where does hook logic run today, and what toolchain does it
      need?
+   - Rules being migrated: the audit IS the inventory of what must become
+     executable — mark every rule with a checkable form for conversion to
+     a just recipe or gate during translation (invariant-as-recipe: the
+     recipe replaces the doc's transcription of the rule).
+   - Tools the migration will move or refactor: pin their behavior FIRST —
+     capture the output hash of a real-input run before touching anything
+     (red: a patch tool surviving a scripts/ to tools/ move plus a lint
+     refactor had to keep producing its byte-identical image output; the
+     pinned hash is what made the refactor safe).
    - Tests: do any depend on network or live services? The target state is
      offline-by-default with live layers opt-in — apply
      [testing-structure](../../../dev-discipline/testing-structure/SKILL.md)
@@ -46,9 +55,16 @@ confirmation):
 3. **Validate IN the container**, one recipe at a time: lint/quality,
    one-unit build, status/remote commands (token mounts), hook from host
    git. A migrating justfile that parses is not a migrated justfile.
-4. **Docs pass**: rewrite the environment docs (AGENTS.md lean + docs/) and
-   the README per the reference skills; grep for leftovers of the old
-   mechanism (names, paths, .gitignore entries) before finishing.
+   Re-verify the pinned output hashes of moved or refactored tools:
+   byte-identical passes, anything else is a behavioral regression
+   wearing a refactor's clothes.
+4. **Docs pass**: rewrite the environment docs (AGENTS.md lean + docs/)
+   and the README per the reference skills; grep for leftovers of the old
+   mechanism (names, paths, .gitignore entries) before finishing. Then
+   de-drift the new docs while writing them: transcribed state becomes
+   rules and pointers, trees get a rule plus a verify recipe (the
+   agent-docs drift discipline) — a clean migration that re-transcribes
+   state ships fresh drift.
 5. **Parity gate** (all in the new model): the repo's full quality command,
    one real production command end to end, hook, credentials, clean tree.
 6. **Remove the old mechanism** (boxes, ini files, host setup scripts) and

@@ -31,7 +31,9 @@ apply.
    mount, ephemeral HOME).
 4. **justfile**: `runner` prefix, `image`, `shell`, and one recipe per
    discovered command (thin dispatchers to scripts under `tools/`).
-   Check name collisions before adding recipes.
+   Check name collisions before adding recipes. Where a documented
+   invariant has a checkable form, ship it as a recipe the docs
+   reference (invariant-as-recipe, per the model).
 5. **Seed the test suite** (per testing-structure): test directory, live
    marker deselected by default when external APIs are in play, and one
    trivially green test — the gate's quality command must run a real

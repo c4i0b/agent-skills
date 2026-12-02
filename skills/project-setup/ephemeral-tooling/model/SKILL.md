@@ -12,7 +12,21 @@ credentials tooling (git push, gh) stay host-side.
 Core principle: **no state survives a run; if it is not in the image, it
 does not exist.** The image is the contract; containers are disposable.
 Every command runs via `podman compose run --rm tooling` (ephemeral) —
-deterministic environments, safe parallelism, zero idle cost.
+deterministic environments, safe parallelism, zero idle cost. State that
+persists anyway is named, never accidental: tool caches in named volumes,
+and the build tree itself in the
+[stateful build tree](references/build-trees.md) variant.
+
+## Exemption boundary
+
+The model pays where a toolchain must be owned and reproduced —
+compilers, linters, runtimes, anything a recipe invokes. A repo whose
+entire toolchain is POSIX shell plus coreutils — nothing to pin, nothing
+to reproduce — and whose consumers run it directly on the host owns
+nothing an image could hold: its gates run host-side and a container
+around them is ceremony. That is the exemption boundary: the criterion
+that tells an exemption from neglect. This repo itself sits on it
+(prose skills, `tests/*.sh` gates, no toolchain to own).
 
 ## Artifacts
 
@@ -31,17 +45,26 @@ deterministic environments, safe parallelism, zero idle cost.
   naming across repos). The service MUST also declare `build:` pointing at
   the Containerfile: with only `image:`, `podman compose build` is a
   **silent no-op** (exit 0, no image built) and the failure surfaces
-  later, displaced, at the first `run`.
+  later, displaced, at the first `run`. podman-compose also auto-tags each
+  build `<project>/tooling:latest` beside the declared `image:`: two
+  names for one image that drift apart across rebuilds — reference the
+  image by its declared tag only.
 
 - `user: "0:0"` — in rootless podman this maps to the unprivileged host
   user (no host privilege gained) and is the only uid that can write the
   bind-mounted source.
-- `working_dir` at the mount point; repo bind-mounted with `:z` (SHARED
+- `working_dir` set explicitly at the mount point — compose `run` with no
+  service `working_dir` falls back to the image `WORKDIR`, and
+  relative-path recipes silently execute in the wrong tree (red: an
+  image `WORKDIR /src`; relative recipes ran against the wrong cwd).
+  Repo bind-mounted with `:z` (SHARED
   SELinux label, so concurrent runs keep access). Use `:Z` only for
   single-consumer mounts like read-only credentials.
 - Ephemeral `HOME` (e.g. `/tmp`): session caches die with each run, so
   stale-session bugs cannot accumulate. Named volumes for caches worth
-  keeping.
+  keeping. The stateful build tree needs the opposite — HOME at the host
+  path, with only subpaths mounted — see
+  [build-trees.md](references/build-trees.md).
 - Credentials: host files mounted `ro` (e.g. `~/.config/<tool>`); anything
   in a host system keyring is unreachable from containers — keep that
   tooling host-side instead of exporting tokens.
@@ -54,14 +77,38 @@ deterministic environments, safe parallelism, zero idle cost.
 - `just image` builds the image and does one-time host setup (git hooks
   path); idempotent, layer-cached, near-instant unless a layer changed.
 - `just shell` for interactive work. Recipe logic lives in `tools/`
-  (both validated repos share this; skills ship script sources in
+  (validated repos share this; skills ship script sources in
   their own `scripts/` and install them into the repo's `tools/`).
   `scripts/` in a repo is for application-support scripts the app
   itself runs, never just recipes. The justfile stays a dispatcher.
+- **Invariant-as-recipe**: a documented invariant with a checkable form
+  ships as a recipe that EXECUTES it, and docs reference the recipe
+  instead of transcribing its commands or state (validated: a
+  `tree-check` recipe executing the AGENTS.md build-tree rule, a
+  `validate` recipe executing the tooling contract). Red: commands and
+  tree state transcribed into docs drifted from the repo with nothing
+  checking them. The README's Development section — the dev quickstart —
+  carries the host contract plus the common recipes and becomes the
+  repo's entry point.
+- `just --fmt` canonicalizes interpolation as `{{ var }}` (spaces inside
+  the braces): scaffold it that way and a format pass rewrites nothing.
 
 **git hooks** — wrapper pattern: `.githooks/pre-commit` runs the real hook
 script wherever the toolchain lives — directly inside the container
 (`just shell`), or through `podman compose run` when invoked by host git.
+
+## Path conventions
+
+Expansion happens in a different world per artifact — write each one's
+paths in the syntax that world actually expands:
+
+- **justfile, docs, shell**: `~` works — the shell expands it at use.
+- **compose.yml and any YAML**: `~` never — YAML does not expand it and a
+  bare `~` parses as null. `${HOME}` is the working substitute
+  (podman-compose interpolates it).
+- **Self-locating tools** (anything resolving its own path through
+  expanduser): HOME must resolve to the mount point — the tree mounts at
+  its host path, see [build-trees.md](references/build-trees.md).
 
 ## Hard-won invariants
 
@@ -113,6 +160,10 @@ script wherever the toolchain lives — directly inside the container
   validation ladder (parser gate, cold deploy, release identity)
 - [credentials.md](references/credentials.md) — how credentials reach the
   container (or stay host-side)
+- [build-trees.md](references/build-trees.md) — the stateful build tree
+  variant: persistent builds, dying sessions
+- [host-network.md](references/host-network.md) — the host-network
+  variant: LAN devices and host-loopback binds under rootless
 
 The quality loop stays hermetic when the suite is offline-by-default —
 see [testing-structure](../../../dev-discipline/testing-structure/SKILL.md)
@@ -127,3 +178,5 @@ for the suite-side of that contract.
   container, plus the dependency-bump and release skills composed on top
 - `finance` (private repo) — tooling + service
   containers
+- `qw` (private repo) — stateful build tree, host-network variant,
+  invariant-as-recipe

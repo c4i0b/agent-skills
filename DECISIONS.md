@@ -59,3 +59,9 @@ condition — the change that would reopen it.
   downstream from the publish event. Per-channel logic multiplies the
   script's surface for checks CI already proves. Revisit when a
   channel exists that branch CI cannot build.
+- **distrobox just for host netns** — superseded by the model's
+  host-network variant: `network_mode: host` under rootless reaches LAN
+  devices and binds host loopback with no privilege gained, so one need
+  no longer justifies a second mechanism to maintain. Strip only when a
+  need appears the variant cannot serve (full host-home integration,
+  nested containers).

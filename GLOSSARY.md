@@ -45,3 +45,14 @@ of paraphrasing them.
   instead of teaching the release script, so the publish gate's
   exact-SHA CI check fail-closes on it. Used for content-derived
   channel hashes (distribution-channels).
+- **exemption boundary** — the stated criterion for when a model does
+  not apply; a model names its own so a consumer can tell an exemption
+  from neglect (ephemeral-tooling model).
+- **invariant-as-recipe** — a documented invariant shipped as a just
+  recipe that executes it; docs reference the recipe instead of
+  transcribing commands or state, so drift fails loudly instead of
+  silently (ephemeral-tooling model).
+- **sanctioned escape** — the API form that satisfies a legitimate
+  domain need without tripping the audit meant for misuse (the
+  non-security hash form, the explicit opener); acceptance is recorded
+  inline at the site (development-policy rule 9).

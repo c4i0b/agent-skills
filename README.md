@@ -29,7 +29,10 @@ skills/
       migrate/               # flow: existing repo into the model
 ```
 
-Rules that keep this repo healthy live in [AGENTS.md](AGENTS.md).
+Rules that keep this repo healthy live in [AGENTS.md](AGENTS.md). This
+repo itself does not run in the ephemeral-tooling model: it sits on the
+model's exemption boundary (prose artifacts, host-side shell gates, no
+toolchain an image could own).
 
 ## Using
 

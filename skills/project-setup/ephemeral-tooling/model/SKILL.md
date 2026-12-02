@@ -172,6 +172,9 @@ for the suite-side of that contract.
 
 ## Validated examples
 
+Provenance, not current state: an entry records what the repo validated
+at validation time — read the repo for its present shape.
+
 - [`fedora-packages`](https://github.com/c4i0b/fedora-packages) — single
   tooling container
 - [`topmatic`](https://github.com/c4i0b/topmatic) — single tooling

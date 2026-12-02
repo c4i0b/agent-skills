@@ -11,7 +11,11 @@ work on it.
 
 ## Universal skeleton
 
-1. Intro (2-3 short paragraphs): what the repo is and its current state.
+1. Intro (2-3 short paragraphs): what the repo is, plus phase-level
+   state at most ("Phase 1 is live" — slow-changing, defensible).
+   Volatile state (versions, hashes, host names) never appears in prose:
+   it is a pointer to its source (the device's own query, the release
+   page) — transcribed volatile state is stale the day it lands.
 
 Good: "Market data and portfolio analytics stack, run with podman compose.
 Phase 1 is live: the EOD-history service serves deterministic daily closes."

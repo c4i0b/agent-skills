@@ -56,3 +56,9 @@ of paraphrasing them.
   domain need without tripping the audit meant for misuse (the
   non-security hash form, the explicit opener); acceptance is recorded
   inline at the site (development-policy rule 9).
+- **transcribed state** — a live value copied into prose instead of
+  pointed at its source; the unit of doc drift, stale the moment its
+  source moves (agent-docs drift discipline).
+- **pinned-output oracle** — the byte-identical output hash of a
+  real-input run captured before touching a tool, re-verified after the
+  change; what makes a move or refactor safe (migrate flow).

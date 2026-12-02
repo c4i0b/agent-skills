@@ -1,6 +1,6 @@
 ---
 name: development-policy
-description: The day-to-day coding discipline a repo's agents follow. Test-first always, cheapest pyramid layer, refactor for testability with modularity as the consequence, warnings fixed at root cause. Seeded as the repo's docs/development.md with one-liners in AGENTS.md. Use when creating a repo's development policy or seeding its docs.
+description: The day-to-day coding discipline a repo's agents follow. Test-first always, cheapest pyramid layer, refactor for testability with modularity as the consequence, warnings fixed at root cause, domain-true lint findings answered with the sanctioned escape. Seeded as the repo's docs/development.md with one-liners in AGENTS.md. Use when creating a repo's development policy or seeding its docs.
 ---
 
 # Development policy
@@ -34,6 +34,18 @@ finance repo.
    the next consumer inherits it — the repo's docs or templates — never as
    a fix-local comment; and check the siblings: one member's fix usually
    applies to the whole family.
+9. **Domain-true lint findings get the sanctioned escape, recorded.** An
+   audit firing on code that is correct for the domain is not a defect:
+   a weak hash the platform itself mandates (bootloader FIT hash-2
+   verifies SHA-1), a component that opens runtime URLs by definition (a
+   proxy). Reach for the API's own escape instead of suppressing the
+   finding — the non-security form
+   (`hashlib.new('sha1', ..., usedforsecurity=False)`), the explicit
+   opener (`build_opener()` + `addheaders`; redirects preserved) — and
+   record the acceptance as an inline comment at the site, naming the
+   domain reason. Reds: both audits fired on domain-correct code where
+   the literal fixes were wrong (change the hash, stop opening URLs),
+   and a blanket filter would have hidden the next real finding.
 
 ## Seeding (setup flow)
 

@@ -23,8 +23,9 @@ state, no shape.)
 3. How it works: 3-5 bullets of architecture or flow, linking docs/ for
    detail instead of inlining it.
 4. Development: explicit host prerequisites (what the host must have and
-   what runs in containers/tools), a handful of aligned commands, links to
-   docs/.
+   what runs in containers/tools) and a dev quickstart — the common
+   recipes as commands, host contract included, making this the repo's
+   entry point — plus links to docs/ for detail.
 
 ## Style rules (strict)
 

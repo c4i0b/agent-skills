@@ -1,6 +1,6 @@
 ---
 name: agent-docs
-description: Structure a repo's agent-facing documentation. A lean AGENTS.md holding only behavioral rules an agent must follow every session, pointing to evergreen docs/ for policies. Covers the docs/ layout, decision records and optional task tracking. Use when creating or reworking a repo's AGENTS.md or docs layout.
+description: Structure a repo's agent-facing documentation. A lean AGENTS.md holding only behavioral rules an agent must follow every session, pointing to evergreen docs/ for policies. Covers the docs/ layout, decision records, optional task tracking, the doc-drift discipline and the legacy-docs migration audit. Use when creating or reworking a repo's AGENTS.md or docs layout, or adopting the structure on a repo with existing docs.
 ---
 
 # Agent documentation: AGENTS.md ⇄ docs/
@@ -44,6 +44,39 @@ Two audiences, two artifacts:
 - Duplication with AGENTS.md is allowed only as summary-in-AGENTS +
   detail-in-doc. If the detail adds nothing, the doc owns the rule and
   AGENTS keeps the one-liner.
+
+## Drift discipline
+
+Docs rot by transcription. Four rules keep them live:
+
+- **State is read from its source, never transcribed**: state the rule,
+  point at where the live value lives (a command to run, a file to
+  read, a device to query). A transcribed version, hash or name is
+  drift scheduled.
+- **Artifacts die with their purpose**: when the reason a doc exists
+  is gone, delete it — a doc archived in place still reads as live
+  truth.
+- **Posted upstream, deleted locally**: content accepted upstream
+  keeps a pointer only; two copies are two drift surfaces.
+- **Trees by rule, not snapshot**: describe layout as a rule plus the
+  command that verifies it (invariant-as-recipe), never a transcribed
+  listing.
+
+## Migrating legacy docs
+
+Adopting this structure on a repo with existing docs is an audit, the
+same shape as the environment migration's tiered pass: read-only
+inventory first, then approved actions only.
+
+- Inventory every doc: audience, trust state (live / reference /
+  proposal / historical) and what it duplicates or orphans.
+- Classify per doc: keep (earns a trust label and an index line),
+  merge (folds into a survivor), delete (dead purpose, superseded, or
+  posted upstream), historical (survives as a decision record, never
+  as current-state prose).
+- De-drift the new docs while writing them: transcribed state becomes
+  rules and pointers in the rewrite. A migration that re-transcribes
+  ships fresh drift under new file names.
 
 ## References
 

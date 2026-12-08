@@ -10,8 +10,8 @@ before optimizing.
    different question from a **runtime** base (ships an artifact).
    Distroless is runtime-only — no shell, no package manager.
 2. Tag policy: **default to `latest`**. Pin a major only when
-   reproducibility demands it — then verify it is the current major
-   (`podman manifest inspect`) and keep the Freshness list below current.
+   reproducibility demands it, then verify it is current against the
+   registry (`podman manifest inspect`), never from a transcribed list.
    Chainguard free tier serves only `latest`/`latest-dev` (digest-pin when
    repeating). For exact toolchain pinning nothing beats nix
    (`-I nixpkgs=<rev>`): byte-identical store paths across fresh
@@ -36,12 +36,10 @@ before optimizing.
 
 ## Freshness
 
-Policy: **use `latest`**; a pinned major must be the CURRENT one below —
-if it is not listed or is outdated, use `latest` and update this list.
-Current majors (Nov 2026): Debian stable = **trixie** (13) ·
-Alpine = **3.24** · Node LTS = **26** · Python = **3.15** · Go = **1.27**
-· Rust = **1.99** · ubi = **10** / distroless **debian13** (the generic
-rows above float with these).
+Default to `latest` (rule 2). A pinned major is verified current against
+the registry at use time, never trusted from a prose list: such a list
+rots silently. Where a gate checks `FROM` tags, it owns the current-major
+set; update the gate, not prose, when majors move.
 
 ## Tooling bases — general
 

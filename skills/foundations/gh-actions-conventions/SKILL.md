@@ -78,7 +78,7 @@ conventions here are the model-independent core.
     image (no red yet — candidate until one lands). Red: a 19–75 s
     install window with ~3x mirror variance made runs flaky and
     timeout sizing guesswork.
-14. **Size scheduled-slot counts and placement from measured yield,
+13. **Size scheduled-slot counts and placement from measured yield,
     not even spacing.** High-frequency crons on shared GitHub
     infrastructure get dropped or delayed (a 6x/day schedule across
     two sibling repos observed only 2–3 effective runs/day with up to
@@ -97,7 +97,7 @@ conventions here are the model-independent core.
     shape: autoupdate `23 1,9,17 * * *`, badges `41 3,11,19` (2 h
     behind each autoupdate so refreshes see the previous scan's
     builds resolved).
-13. **The job's image pull does not carry the CI token.** A private
+14. **The job's image pull does not carry the CI token.** A private
     registry image needs explicit auth in the job; a public one
     avoids it — but a first-publish visibility change may be denied
     to the CI token even when the push itself succeeded (ownership

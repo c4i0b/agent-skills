@@ -1,13 +1,15 @@
 ---
 name: ephemeral-tooling-model
-description: The ephemeral tooling-container model. Host provides only just and podman; every command runs in a throwaway container built from a Containerfile that owns the whole toolchain. Covers image contract, compose service, justfile dispatcher, git hooks and credentials. Read before any setup or migration to this model.
+description: The ephemeral tooling-container model. Host provides podman, just and gh (credential tooling); every command runs in a throwaway container built from a Containerfile that owns the whole toolchain. Covers image contract, compose service, justfile dispatcher, git hooks and credentials. Read before any setup or migration to this model.
 ---
 
 # The ephemeral tooling model
 
-Host contract: the host provides only `just` + `podman`. Everything the work
-needs — toolchain, linters, build tools — lives in the image. Pushes and
-credentials tooling (git push, gh) stay host-side.
+Host contract: the host provides `podman` (runtime), `just` (dispatcher) and
+`gh` (push/credential tooling). Everything else the work needs — toolchain,
+linters, build tools — lives in the image. Credential tooling stays where
+the credentials live: a host keyring keeps `gh` host-side, an injected
+token lets it run in-container.
 
 Core principle: **no state survives a run; if it is not in the image, it
 does not exist.** The image is the contract; containers are disposable.
@@ -104,13 +106,10 @@ commit-green guarantee is unchanged.
 
 ## Measure before complicating
 
-Per-run container overhead is noise. Before switching or complicating the
-container model for latency, measure where the time actually goes:
-container overhead per run, full-gate duration, and whether the gate runs
-twice (agent plus hook). A minutes-scale gate dominates every container
-path; the fix belongs at the gate, not in a replacement for the model.
-See the measurements and the freshness pattern in
-[gate-freshness.md](references/gate-freshness.md).
+Per-run container overhead is noise. Measure gate duration and whether it
+runs twice (agent plus hook) before changing the model: a minutes-scale
+gate dominates every container path. The measured split and the skip
+pattern live in [gate-freshness.md](references/gate-freshness.md).
 
 ## Path conventions
 

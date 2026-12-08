@@ -5,22 +5,22 @@ description: Routine dependency-and-image-tag bump with cheap local checks and a
 
 # Dependency bump (check, merge)
 
-A flow, not knowledge: tag policy and current majors live in
-[base-images.md](../../project-setup/ephemeral-tooling/model/references/base-images.md)
-(keep the script's `CURRENT` table in sync with its Freshness list);
-cheapest-first check ordering lives in
+A script flow: it drives one owned script. Tag policy lives in
+[base-images.md](../../project-setup/ephemeral-tooling/model/references/base-images.md);
+the script's `CURRENT` table is the live data (verify it against the
+registry when majors move), never mirrored in prose. Cheapest-first
+check ordering lives in
 [testing-structure](../testing-structure/SKILL.md).
 
-Why this exists (observed red): an EOL image tag once shipped unnoticed
-(the failure `tests/scaffold-check.sh` now asserts against), and dependency
-age is a certain recurrence in every repo. Renovate-style autoupdate is
-rejected (DECISIONS.md), so the bump surface we own is one stdlib script.
-Field reds: tag drift hidden behind `ARG
-BASE_IMAGE=ref:tag` indirection (the scanner must read ARG lines, not
-just FROM), digest pins parsing the sha hex as a tag, and `uv lock
---upgrade` rewriting a lockfile's content-hash with zero version moves
-(a changed file is not a bump — gate on version-level changes and
-revert churn, or the flow erodes trust with no-op PRs).
+## Why it exists
+
+Reds: an EOL image tag shipped unnoticed (a scaffold gate now asserts
+against it), and dependency age recurs in every repo. Renovate-style
+autoupdate is rejected (DECISIONS.md), so the owned surface is one stdlib
+script. Field reds: tag drift hidden behind `ARG BASE_IMAGE=ref:tag`
+indirection (scan ARG lines, not only FROM), digest pins parsed as tags,
+and lockfile content-hash churn with zero version moves (gate on
+version-level changes and revert churn, or no-op PRs erode trust).
 
 ## Tooling base (validated)
 

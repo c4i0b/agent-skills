@@ -1,6 +1,6 @@
 ---
 name: readme-shape
-description: Write or rework a repo README for humans. Universal shape (intro, usage/install, how it works, development with host prerequisites) plus per-repo-kind variants. Includes the style rules (English, no em dashes, no semicolons, short paragraphs). Use when creating a README or reorganizing an existing one.
+description: Write or rework a repo README for humans. Universal shape (intro, usage/install, how it works, development with host prerequisites) and per-repo-kind variants; style follows writing-style. Use when creating a README or reorganizing an existing one.
 ---
 
 # README shape

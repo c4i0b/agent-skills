@@ -1,4 +1,4 @@
-# README: package monorepo
+# Variant: package monorepo
 
 For a repo that builds packages consumed through a package manager.
 

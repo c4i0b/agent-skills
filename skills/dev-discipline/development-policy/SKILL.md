@@ -1,6 +1,6 @@
 ---
 name: development-policy
-description: The day-to-day coding discipline a repo's agents follow. Test-first always, cheapest pyramid layer, refactor for testability with modularity as the consequence, safety rules that enumerate input positions, named structural seams with a gated file ceiling, options structs over combinatorial entry points, one validation entry point called by production, warnings fixed at root cause, domain-true lint findings answered with the sanctioned escape. Seeded as the repo's docs/development.md with one-liners in AGENTS.md. Use when creating a repo's development policy or seeding its docs.
+description: The day-to-day coding discipline a repo's agents follow: test-first, cheapest layer, refactor for testability, safety rules naming every input position, named seams with a gated file ceiling, options structs, one guarded validation entry point, root-cause fixes, sanctioned escapes. Seeded as docs/development.md with one-liners in AGENTS.md. Use when creating a repo's development policy or seeding its docs.
 ---
 
 # Development policy

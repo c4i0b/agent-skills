@@ -1,6 +1,6 @@
 ---
 name: testing-structure
-description: Structure a repo's test suite. Test pyramid with coverage without overlap (operative duplicate check), cheapest-test-first including UI layers, refactoring code to enable cheap tests (modularity as a consequence), safety-rule verification at the real tool (generated arguments are shape checks), terminating async seams, offline by default with live/API layers opt-in. Oracle quality (independent-path expected values, value-attributed assertions, derived fixture pairs). Includes the recorded-fixtures catalog/recorder technique for repos consuming external APIs. Use when creating or reworking a test suite.
+description: Structure a repo's test suite: pyramid, coverage without overlap (duplicate scan), cheapest layer first including UI, safety rules verified at the real tool, terminating async seams, oracle quality, offline by default with live layers opt-in. Includes the recorded-fixtures catalog/recorder for repos consuming external APIs. Use when creating or reworking a test suite.
 ---
 
 # Testing structure
@@ -17,9 +17,8 @@ tooling (a spec repo needs none of this).
    [development-policy](../development-policy/SKILL.md)).
 1. **Pyramid, ~70/20/10 unit/contract/integration, e2e ≈ 0 in CI** — a
    direction, not a quota: engineer the ratios only once the suite has
-   mass. Cheap
-   tests at the bottom, expensive at the top. Each layer has ONE distinct
-   job: unit = pure logic, contract = what goes over the wire (goldens),
+   mass. Cheap tests at the bottom, expensive at the top. Each layer has
+   ONE distinct job: unit = pure logic, contract = what goes over the wire (goldens),
    integration = real code against fake inputs, live = real endpoints.
 2. **Coverage without overlap.** A behavior is pinned at the CHEAPEST layer
    that can see it, and nowhere else. Testing the same behavior at two

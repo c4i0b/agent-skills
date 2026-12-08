@@ -1,4 +1,4 @@
-# Variant: a CLI tool
+# Variant: CLI tool
 
 For a command-line tool shipped to users (package manager, crates.io,
 distro package). Validated example:

@@ -1,4 +1,4 @@
-# README: service app
+# Variant: service app
 
 For a repo that runs an app or service stack.
 
@@ -10,8 +10,8 @@ For a repo that runs an app or service stack.
 - How it works: one service per directory, who owns external access (e.g.
   the single gateway to the upstream API), dev/runtime parity, where
   decisions are recorded.
-- Development: host prerequisites first (e.g. `just` and `podman`, optional
-  tools), then the gate command, one-service test, lifecycle and smoke
-  recipes. Link the dev-workflow doc, the service README and the docs index.
+- Development: host prerequisites first (`podman`, `just`, plus `gh` where
+  credentials live), then the gate command, one-service test, lifecycle and
+  smoke recipes. Link the dev-workflow doc, the service README and the docs index.
 
 Validated example: `finance/README.md` (private repo).

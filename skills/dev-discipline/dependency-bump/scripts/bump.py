@@ -19,8 +19,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-# Current majors — keep in sync with the Freshness list in
-# ephemeral-tooling model references/base-images.md (single source).
+# Current majors — live data for tag checks. Verify against the registry
+# when they move; never mirror this table in prose docs.
 CURRENT = {
     "debian": "13",
     "alpine": "3.24",

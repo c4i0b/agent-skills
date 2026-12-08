@@ -37,16 +37,12 @@ breaks the guarantee and does not belong in this variant.
 Only worth it at minutes-scale. A seconds-scale gate re-runs cheaper
 than the skip logic is worth maintaining.
 
-## Measure before blaming the container
+## Measured cost
 
-On the evaluated machine, one run of the container model cost roughly
-0.35s through the external compose provider and roughly 0.09s as a
-direct run of the same image. Both are noise. In that repo, which
-followed the model exactly as documented, the entire latency problem was
-the minutes-scale gate and its double-run at hook time. Measure where
-latency actually goes (container overhead vs gate duration vs
-double-running) before switching or complicating the container model:
-the ephemeral model is cheap, the gate is not.
+One run of the model cost roughly 0.35s through the external compose
+provider and roughly 0.09s direct. Both are noise next to a minutes-scale
+gate and its double-run at hook time. The rule lives in the
+[model](../SKILL.md), "Measure before complicating".
 
 Validated in a repo running the model as documented (toolchain baked in
 the image, per-recipe compose runs, host providing only the dispatcher

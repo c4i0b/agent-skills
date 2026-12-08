@@ -5,13 +5,11 @@ description: Agent-driven releases. Three stages with one publishing boundary. p
 
 # Release (plan, prepare, publish)
 
-A flow, not knowledge: tag policy, version conventions and the
-channel inventory live in the repo being released; channel mechanisms
-live in
-[distribution-channels](../distribution-channels/SKILL.md). Like
-[dependency-bump](../dependency-bump/SKILL.md): the agent decides what
-the release means, the script decides what is permitted, CI proves it
-is safe.
+A script flow: the agent decides what the release means, the script
+decides what is permitted, CI proves it is safe. Tag policy, version
+conventions and the channel inventory live in the repo being released;
+channel mechanisms live in
+[distribution-channels](../distribution-channels/SKILL.md).
 
 ## Mechanisms
 

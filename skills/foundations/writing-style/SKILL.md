@@ -14,10 +14,10 @@ messages and code comments follow each repo's conventions, not this skill.
 - No em dashes. No semicolons.
 - Short paragraphs, short bullets. Every sentence adds information: cut
   the sentence that only rephrases the previous one.
-- Hard wraps are fine. Break at clause boundaries and never split an
-  inline code span, a link or a command across lines. Red: a scaffolded
-  README broke a quoted command's inline code at the wrap column, leaving
-  the code span split across two source lines.
+- Hard wraps are fine. Never split an inline code span, a link or a
+  command across lines. Red: a scaffolded README broke a quoted command's
+  inline code at the wrap column, leaving the code span split across two
+  source lines.
 - Evergreen: durable rationale, never session play-by-play ("today we",
   "as discussed", "recently").
 

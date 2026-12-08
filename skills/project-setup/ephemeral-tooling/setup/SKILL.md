@@ -41,6 +41,10 @@ apply.
    with its test at the cheapest layer that can see it.
 6. **Git hooks** (if the repo will have hooks): the wrapper pattern from
    the model; real logic in a script the wrapper executes in-container.
+   If the full gate already runs minutes, add the
+   [gate freshness marker](../model/references/gate-freshness.md) so the
+   hook skips only a provably redundant run. A seconds-scale gate needs no
+   marker.
 7. **AGENTS.md + docs/**: per agent-docs, including `docs/environment.md`
    describing this repo's container specifics and `docs/development.md`
    seeded from [development-policy](../../../dev-discipline/development-policy/SKILL.md).
@@ -55,12 +59,14 @@ apply.
 just image                # image builds
 just test                 # the suite runs green IN THE CONTAINER
 just shell -c 'exit'      # interactive entry works (or equivalent smoke)
-git commit --allow-empty -m x --dry-run   # hooks resolve if present
+git add -A
+git commit -m initial     # the real commit runs the hook
 git log --oneline -1      # non-empty: the initial commit exists
 ```
 
-End with the initial commit on the tree (the gate's dry-run proves hooks;
-only a real first commit proves the repo exists).
+End with the initial commit on the tree. Only a real commit proves the
+repo exists and that the hook runs: `git commit --dry-run` does not
+execute hooks (observed).
 
 Hand off with: what was created, the gate output, and what was deliberately
 left out (candidates).

@@ -33,6 +33,11 @@ confirmation):
      decide host-side vs mounted file per the model.
    - Git hooks: where does hook logic run today, and what toolchain does it
      need?
+   - Gate cost: time the full quality command and a trivial container run
+     separately, and count whether the gate runs twice (agent plus hook).
+     Per-run container overhead is noise; a minutes-scale gate re-run is
+     the dominant avoidable cost. Do not change the container model for
+     latency until the measurement names the container as the cost.
    - Rules being migrated: the audit IS the inventory of what must become
      executable — mark every rule with a checkable form for conversion to
      a just recipe or gate during translation (invariant-as-recipe: the
@@ -49,9 +54,13 @@ confirmation):
    - CI: how does it run today? Wire the DIRECT bypass
      ([ci-bypass.md](../model/references/ci-bypass.md)) if recipes must run
      there too.
-2. **Translate**: Containerfile (full audited toolchain; privileged tools
-   get their rootless fallback), compose.yml, justfile runner swap, hook
-   wrapper. Keep recipe names unless they collide.
+2. **Translate**: Containerfile (full audited toolchain), compose.yml,
+   justfile runner swap, hook wrapper. Keep recipe names unless they
+   collide. A tool that needs real privilege gets a dedicated privileged
+   service per the model, never the everyday container. If the measured
+   gate is minutes-scale, wire the
+   [gate freshness marker](../model/references/gate-freshness.md) into the
+   hook instead of re-running the full gate on every commit.
 3. **Validate IN the container**, one recipe at a time: lint/quality,
    one-unit build, status/remote commands (token mounts), hook from host
    git. A migrating justfile that parses is not a migrated justfile.
@@ -79,7 +88,9 @@ confirmation):
 - Recipe name collision (`image`-build recipe vs existing `build <name>`).
 - gh token in the host keyring: containers cannot read it, and exporting
   tokens to files is a decision to make explicitly, not silently.
-- Privileged tools (mock) need `--isolation=simple` under rootless podman;
-  validated on first real use.
+- Privileged tools cannot gain privilege in the everyday container, and an
+  isolation flag is not a substitute for capabilities. A tool that needs
+  them runs in a dedicated `privileged: true` service, still bounded by
+  rootless podman.
 - Old container homes may hold root-mapped files: `podman unshare rm -rf`
   deletes what plain `rm` cannot.

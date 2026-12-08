@@ -25,6 +25,8 @@ Read in order; skip conditionals that do not apply.
 7. [credentials.md](credentials.md) — when wiring tokens, keys or any
    credential into the model
 8. [ci-bypass.md](ci-bypass.md) — when recipes must also run in CI
+8b. [gate-freshness.md](gate-freshness.md) — when the full gate runs
+    minutes and a pre-commit hook would run it twice
 9. [build-trees.md](build-trees.md) — when incremental builds are too
    expensive to restart from zero each run
 10. [host-network.md](host-network.md) — when a recipe must reach LAN

@@ -96,6 +96,21 @@ that tells an exemption from neglect. This repo itself sits on it
 **git hooks** — wrapper pattern: `.githooks/pre-commit` runs the real hook
 script wherever the toolchain lives — directly inside the container
 (`just shell`), or through `podman compose run` when invoked by host git.
+When the full gate runs minutes, a hook that re-runs it after the agent
+already ran it green doubles that cost on every commit: adopt the
+[gate freshness marker](references/gate-freshness.md) variant. It skips
+the gate only for the exact tree state the gate already passed, so the
+commit-green guarantee is unchanged.
+
+## Measure before complicating
+
+Per-run container overhead is noise. Before switching or complicating the
+container model for latency, measure where the time actually goes:
+container overhead per run, full-gate duration, and whether the gate runs
+twice (agent plus hook). A minutes-scale gate dominates every container
+path; the fix belongs at the gate, not in a replacement for the model.
+See the measurements and the freshness pattern in
+[gate-freshness.md](references/gate-freshness.md).
 
 ## Path conventions
 
@@ -160,15 +175,16 @@ paths in the syntax that world actually expands:
   validation ladder (parser gate, cold deploy, release identity)
 - [credentials.md](references/credentials.md) — how credentials reach the
   container (or stay host-side)
+- [gate-freshness.md](references/gate-freshness.md) — the freshness marker
+  for minutes-scale gates, and the measured cost split (container overhead
+  vs gate)
 - [build-trees.md](references/build-trees.md) — the stateful build tree
   variant: persistent builds, dying sessions
 - [host-network.md](references/host-network.md) — the host-network
   variant: LAN devices and host-loopback binds under rootless
-
-The quality loop stays hermetic when the suite is offline-by-default —
-see [testing-structure](../../../dev-discipline/testing-structure/SKILL.md)
-for the suite-side of that contract.
 - [ci-bypass.md](references/ci-bypass.md) — CI parity via the DIRECT bypass
+- [testing-structure](../../../dev-discipline/testing-structure/SKILL.md)
+  — the suite-side of the offline-by-default contract
 
 ## Validated examples
 

@@ -62,3 +62,8 @@ of paraphrasing them.
 - **pinned-output oracle** — the byte-identical output hash of a
   real-input run captured before touching a tool, re-verified after the
   change; what makes a move or refactor safe (migrate flow).
+- **gate freshness marker** — a digest of the exact tree state (tracked
+  diff plus untracked file list, marker excluded) recorded when the gate
+  passes; the hook skips the gate only when the digest still matches, so
+  the commit-green guarantee holds while the minutes-scale gate stops
+  running twice (ephemeral-tooling model).

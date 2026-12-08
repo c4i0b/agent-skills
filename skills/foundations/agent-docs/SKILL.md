@@ -47,7 +47,7 @@ Two audiences, two artifacts:
 
 ## Drift discipline
 
-Docs rot by transcription. Four rules keep them live:
+Docs rot by transcription. These rules keep them live:
 
 - **State is read from its source, never transcribed**: state the rule,
   point at where the live value lives (a command to run, a file to
@@ -61,6 +61,15 @@ Docs rot by transcription. Four rules keep them live:
 - **Trees by rule, not snapshot**: describe layout as a rule plus the
   command that verifies it (invariant-as-recipe), never a transcribed
   listing.
+- **Claims match verification**: "everything verified" is allowed only when
+  every claim has a behavior-level check. An argument-shape assertion
+  verifies the call site, not behavior; label such areas as shape-checked.
+  Red: docs claimed everything verified while several areas had only
+  argv-equality tests.
+- **A module's stated responsibility tracks its contents**: when a second
+  domain is added to a module, update the responsibility statement or
+  split the module. Red: a module's described responsibility drifted after
+  a second domain was added to it.
 
 ## Migrating legacy docs
 

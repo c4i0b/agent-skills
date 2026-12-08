@@ -36,6 +36,17 @@ of paraphrasing them.
   relabeled onto wrong keys: ordering, counts, telescoping products,
   relative levels. Cannot detect relabeling bugs
   (testing-structure rule 6).
+- **argument-shape assertion** — an assertion on generated arguments (order,
+  flags, terminator position), not on the tool's observable effect. It
+  constrains the call site and never verifies behavior
+  (testing-structure rule 7).
+- **derived fixture pair** — committed fixtures where one is generated from
+  the other; a cheap recomputation cross-checks them so drift fails loudly
+  (testing-structure rule 5).
+- **capability-split fakes** — test doubles separated by capability
+  (result-producing, blocking) so blocking stays opt-in; a single fake that
+  can block hangs tests that never needed cancellation
+  (testing-structure rule 8).
 - **distribution channel** — a surface a repo ships to beyond its
   tag/registry (a distro or community package, an app store, a repo
   flake). Every channel is downstream, CI-gated, or manual-first;

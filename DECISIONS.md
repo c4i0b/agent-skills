@@ -65,3 +65,10 @@ condition — the change that would reopen it.
   no longer justifies a second mechanism to maintain. Strip only when a
   need appears the variant cannot serve (full host-home integration,
   nested containers).
+- **A dedicated modularity/refactoring skill** — the structural rules
+  (line ceiling, named seams, repetition-to-abstraction, forbidden
+  dependency direction) fit development-policy's refactor-for-testability
+  rule; a second skill creates two authorities for the same guidance. The
+  observed red (a file past 3,000 lines, a pattern hand-copied eight times)
+  is covered there. Revisit if a second repo needs the rules and
+  development-policy stops carrying them cleanly.

@@ -1,6 +1,6 @@
 ---
 name: agent-orchestration
-description: Orchestrate parallel subagents and nested agent sessions across repos or research topics, with whatever delegation mechanism your harness provides. Covers dispatch patterns, foreground discipline, verify-after-delegate, and the research-campaign pattern for multi-agent evidence gathering. Use when delegating work to multiple agents.
+description: Orchestrate parallel subagents and nested agent sessions across repos or research topics, with whatever delegation mechanism your harness provides. Covers dispatch patterns (including resuming an interrupted agent from its partial state), foreground discipline, verify-after-delegate, and the research-campaign pattern for multi-agent evidence gathering. Use when delegating work to multiple agents.
 ---
 
 # Agent orchestration
@@ -23,6 +23,11 @@ whatever your harness provides.
 - **Follow-ups on the running agent's handle** for scope changes; handles
   are long — copy them, never retype (a typo yields "not found" and a
   duplicate dispatch).
+- **Resume an interrupted agent from its partial state.** Follow up on its
+  existing handle so it continues in its own worktree with the artifacts
+  and ledger already produced. Inspect state first, then resume, then
+  verify (verify-after-delegate). A fresh dispatch of the same scope redoes
+  destructive setup and can overwrite verified progress.
 
 ## Hard-won discipline (each line below was a real failure)
 

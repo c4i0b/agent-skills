@@ -1,6 +1,6 @@
 ---
 name: planning
-description: Guided planning with the user before non-trivial builds or migrations. Decomposes the work into decision points, asks each as a concrete question with options, trade-offs and a recommendation, records answers as they land, and converges into a spec. Use when starting work whose shape is not yet decided.
+description: Guided planning with the user before non-trivial builds or migrations. Decomposes the work into decision points, asks each as a concrete question with options, trade-offs and a recommendation, records answers as they land, converges into a spec, and verifies factual premises before building. Use when starting work whose shape is not yet decided.
 ---
 
 # Planning: guided decisions before building
@@ -33,6 +33,16 @@ shape. Small tasks with an obvious shape skip this ceremony.
    goals, decisions with rationale, out of scope, and the first slice of
    work. The spec is the input the flows and the execution protocol below
    consume. No building before the spec exists.
+
+## Verify premises before building
+
+The spec is a hypothesis about the world, not a fact. Before implementing,
+check its factual premises against the actual source (upstream docs, the
+real keybindings, the current API), not memory or inference. A wrong premise
+that survives into code costs the whole implementation. Red: a spec
+attributed a UI feature to upstream that upstream does not have and named a
+keybinding that does not exist; reading upstream before implementing caught
+both.
 
 ## Asking well
 

@@ -67,10 +67,6 @@ Built only when a real validated example exists:
   variance. Trigger: when a flow or model reference changes shape, or when
   the skill count doubles. The single-run gate covers structure, not
   reliability)
-- a coding/refactoring skill on **modularity**, seeded by the
-  testing-structure rule that code must be refactored to enable cheap
-  tests (seams, ports, injection); a dedicated skill waits for a second
-  real validated use
 - readme-shape variants for libraries
 - distribution-channels references for further ecosystems (deb/rpm,
   flatpak, app stores) — ship when a real repo ships there

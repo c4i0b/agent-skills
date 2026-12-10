@@ -1,7 +1,24 @@
-# Task tracking (optional — beads)
+# Task tracking
 
-Install as the repo's `docs/workflow.md`, adapted only in the scoped-commands
-and gate wording.
+Install as the repo's `docs/workflow.md`. The task-document convention below
+is tool-agnostic. The optional beads sections that follow are adapted only in
+the scoped-commands and gate wording.
+
+## Task documents
+
+One task per file. The queue is a short **task index**: id, title, status,
+priority and a link to the task file. It carries no task bodies. A task file
+holds only purpose, scope, definition of done (DoD) and dependencies, plus a
+short landing note once done: commit plus evidence pointer. A generated
+checklist is output, not a task document. Never hand-edit it and keep it out
+of prose-size budgets (see the parent skill's docs/ rules).
+
+A task must survive a structure change. Before and after any change to the
+task layout, count task ids and compare. A smaller count means a lost task.
+Red: one task document grew to roughly 1,000 lines as bodies, landing notes,
+superseded decisions and status history accumulated in it. Finding or moving
+a task meant scanning the whole file, and a layout change could drop a task
+without anyone noticing.
 
 Activation is by availability: if `command -v bd` succeeds on the host,
 prefer beads over ad-hoc TODO lists for multi-step work; if it fails,

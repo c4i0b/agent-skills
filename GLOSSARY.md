@@ -70,6 +70,14 @@ of paraphrasing them.
 - **transcribed state** — a live value copied into prose instead of
   pointed at its source; the unit of doc drift, stale the moment its
   source moves (agent-docs drift discipline).
+- **task index** — a short queue of id, title, status, priority and link to
+  the task file; never holds task bodies (agent-docs task documents).
+- **generated artifact** — a machine-produced file that is never hand-edited
+  and is exempt from prose-size budgets; the doc index states the exemption
+  (agent-docs).
+- **prose-size budget** — a per-doc line ceiling derived from a trimmed
+  baseline, not a universal constant; declared in the index and enforced by
+  a gate (agent-docs).
 - **pinned-output oracle** — the byte-identical output hash of a
   real-input run captured before touching a tool, re-verified after the
   change; what makes a move or refactor safe (migrate flow).

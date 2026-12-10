@@ -1,6 +1,6 @@
 ---
 name: agent-docs
-description: Structure a repo's agent-facing documentation. A lean AGENTS.md holding only behavioral rules an agent must follow every session, pointing to evergreen docs/ for policies. Covers the docs/ layout, decision records, optional task tracking, the doc-drift discipline and the legacy-docs migration audit. Use when creating or reworking a repo's AGENTS.md or docs layout, or adopting the structure on a repo with existing docs.
+description: Structure a repo's agent-facing documentation. A lean AGENTS.md holding only behavioral rules an agent must follow every session, pointing to evergreen docs/ for policies. Covers the docs/ layout, decision records, task-document shape, generated artifacts, the doc-size gate, the doc-drift discipline and the legacy-docs migration audit. Use when creating or reworking a repo's AGENTS.md or docs layout, or adopting the structure on a repo with existing docs.
 ---
 
 # Agent documentation: AGENTS.md ⇄ docs/
@@ -41,6 +41,13 @@ Two audiences, two artifacts:
   `proposal` (planned, not implemented), `historical` (past decisions). One
   line each: what it is, when to consult it.
 - Names by theme (`environment.md`, `conventions.md`), not by date or event.
+- The index declares a prose-size budget per maintained doc, derived from a
+  trimmed baseline of that doc. No universal constant. A generated file gets
+  a `generated` marker instead of a budget: it is output, never hand-edited,
+  and exempt from prose-size budgets. State the exemption in the index.
+  Red: a machine-generated checklist was maintained by hand as if it were
+  prose, so the next generation erased the edits and review could not tell
+  output from maintained truth.
 - Duplication with AGENTS.md is allowed only as summary-in-AGENTS +
   detail-in-doc. If the detail adds nothing, the doc owns the rule and
   AGENTS keeps the one-liner.
@@ -70,6 +77,29 @@ Docs rot by transcription. These rules keep them live:
   domain is added to a module, update the responsibility statement or
   split the module. Red: a module's described responsibility drifted after
   a second domain was added to it.
+- **History lives with its owner**: status history, landing notes and
+  superseded decisions belong in the owning task file or a historical
+  record, never in live docs. These are transcribed state (see the first
+  rule here), and the responsibility rule above keeps a module's stated
+  scope in step with its contents. Consult those rules instead of
+  restating them. Red: live docs accumulated status history and superseded
+  decisions beside current rules, so readers could not separate live truth
+  from past state and the files grew to roughly 300 and 250 lines of mixed
+  content.
+
+## Doc-size gate
+
+A small stdlib-only check in the consuming repo's test harness fails loud
+when a maintained doc exceeds its declared budget or when the doc index does
+not cover every maintained doc. The budget is a trimmed baseline, not a
+number chosen for all docs. The index remains the single source of the doc
+list and its budgets, so no second index format is needed. Generated
+artifacts are exempt and marked as such in the index. Wire the harness into
+the repo's existing check recipe (invariant-as-recipe), not into a CI
+workflow.
+Red: maintained docs reached roughly 1,000, 300 and 250 lines before anyone
+noticed. The check recipe had no length or index-coverage assertion, so mixed
+content accumulated silently until the files were painful to use.
 
 ## Migrating legacy docs
 
@@ -90,8 +120,9 @@ inventory first, then approved actions only.
 ## References
 
 - [adr.md](references/adr.md) — recording decisions as ADRs
-- [task-tracking.md](references/task-tracking.md) — optional beads tracking
-  and orchestration, installed as the repo's `docs/workflow.md`
+- [task-tracking.md](references/task-tracking.md): task-document convention
+  plus optional beads tracking and orchestration, installed as the repo's
+  `docs/workflow.md`
 
 ## Validated examples
 
